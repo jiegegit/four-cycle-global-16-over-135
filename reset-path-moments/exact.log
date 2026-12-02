@@ -1,0 +1,15 @@
+Command: [local paths omitted] python -B -u check_exact.py
+Python 3.12.14, fractions.Fraction, no simulation
+N=4, i=3, a=1/4: means(r=1,2,3) = 11/5, 41/5, 73/15
+N=4, i=3, a=1/10: means(r=1,2,3) = 23/11, 551/11, 1087/99
+N=4, i=3, a=1/100: means(r=1,2,3) = 203/101, 505001/101, 1009897/9999
+N=2: checked all i,r and k=0..3 by exact polynomial interpolation
+N=3: checked all i,r and k=0..3 by exact polynomial interpolation
+N=4: checked all i,r and k=0..3 by exact polynomial interpolation
+N=5: checked all i,r and k=0..3 by exact polynomial interpolation
+N=6: checked all i,r and k=0..3 by exact polynomial interpolation
+N=7: checked all i,r and k=0..3 by exact polynomial interpolation
+N=8: checked all i,r and k=0..3 by exact polynomial interpolation
+N=9: checked all i,r and k=0..3 by exact polynomial interpolation
+PASS: 816 joint-moment leading exponents and coefficients
+Python exit code = 0

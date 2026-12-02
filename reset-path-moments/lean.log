@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+leanprover/lean4:v4.36.0
+v4.36.0
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Command: [local paths omitted] lean ResetPath.lean
+'ResetPath.balance_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResetPath.formulas_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResetPath.mean_from_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResetPath.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResetPath.reset_site_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResetPath.critical_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResetPath.critical_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit code = 0

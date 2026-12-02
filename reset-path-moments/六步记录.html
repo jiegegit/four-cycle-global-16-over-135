@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重置位置与条件命中时间 · 六步研究记录</title>
+<style>
+  :root { color-scheme:light; font-family:"Source Sans 3","Microsoft YaHei",sans-serif; color:#192d37; background:#f6f7f4 }
+  body { max-width:65rem; margin:0 auto; padding:2.2rem clamp(1rem,4vw,3rem); line-height:1.72 }
+  h1,h2 { line-height:1.3; color:#123e45 } h1 { margin:.2em 0 }
+  h2 { margin:0 0 .7em; font-size:1.28rem }
+  a { color:#075b75; text-underline-offset:.18em }
+  nav { display:flex; flex-wrap:wrap; gap:.5rem 1.3rem; margin:1rem 0 1.5rem }
+  section { background:white; border-left:3px solid #36746d; padding:1.1rem 1.4rem; margin:1.1rem 0 }
+  p,ul { margin:.6em 0 } li { margin:.4em 0 } .scroll { overflow-x:auto }
+  table { border-collapse:collapse; width:100% } th,td { text-align:left; padding:.5rem; border-bottom:1px solid #ccd8d3; vertical-align:top }
+  code,pre { font-family:"Cascadia Mono",Consolas,monospace; font-size:.91em }
+  pre { background:#eef3f1; padding:.8rem; overflow:auto } small { color:#455f68 }
+  @media print { body { background:white; padding:0 } nav { display:none } }
+</style>
+<header>
+  <h1>重置位置与条件命中时间</h1>
+  <small>数学 · 有限马尔可夫链 · 2026-12-02（上海）</small>
+  <nav aria-label="六步记录"><a href="#discover">发现</a><a href="#screen">筛查</a><a href="#frame">陈述</a><a href="#solve">证明</a><a href="#verify">验证</a><a href="#deliver">交付</a></nav>
+</header>
+<section id="discover"><h2>Discover · 检索与问题来源</h2>
+  <p>从“固定起点时，移动重置点如何影响先到右端的条件用时”出发。检索日期为 2026-12-02。组合使用 discrete-time absorbing Markov chains、conditional MFPT、resetting position、frequent resetting、different starting position、splitting probabilities、conditional moments 等词，并检查 arXiv、期刊和引文。以下条目均打开原文或出版方页面核对。</p>
+  <ul>
+    <li>Chen、Li、Huang 已给出一般离散链的成功概率和条件均值；其矩阵分辨起点和重置点，有限路径也是论文的实例。把一般均值公式单独列为候选后，因与此文重合而淘汰。<a href="https://arxiv.org/pdf/2111.01330">式 (19)–(27)，V.A 节</a></li>
+    <li>Bonomo、Pal 研究了具有两端吸收的一维离散游走，其区间实例重启回起点，以到达任一端为完成事件。若 K 是重启前容许的普通移动次数，两者均允许第 K 次普通移动触及边界时吸收；其失败轮计 K 步，本模型还把执行重置计为一步，因此计 K+1 步。<a href="https://arxiv.org/pdf/2102.00895">式 (1)、(17) 及第 III 节</a></li>
+    <li>Christophorov（2024）研究有限链上的连续时间重置，允许初始点与重置点不同，并给出指定出口概率和条件均值。令两端吸收速率等于单向跳率 v，以总速率 2v+ρ 的事件计步（包括自重置，ρ 为重置率），其嵌入链就是本文的链，a=v/(2v+ρ)。出口概率相同；连续时间条件均值乘以 2v+ρ，即得本文的条件平均步数。<a href="https://doi.org/10.15407/ujpe69.8.591">式 (1)–(4)、(18)–(19)</a></li>
+    <li>由有限区间的引文线索回看 Pal、Prasad。其布朗模型回到初始配置，改变这个位置也会改变起点。本课题独立固定起点。<a href="https://arxiv.org/pdf/1812.03009">第 IV 节与图 7</a></li>
+    <li>Linn、Lawley 的频繁重置定理给出重新从初始配置尝试时的时间尺度及阶乘矩系数。其后续工作分析先于短时限击中哪一个目标。两篇都与本题重置后部分的主项密切相关。<a href="https://arxiv.org/abs/2302.05409">频繁重置的定理 1</a> · <a href="https://arxiv.org/pdf/2404.01142">短时间内的目标选择</a></li>
+    <li>Sezik 等对区间布朗运动区分零次重置和至少一次重置的出口概率，允许独立的初始位置。故首次重置分解应归入已有方法。<a href="https://arxiv.org/pdf/2508.07386v1#page=22">预印本第 4.3 节，式 (56)、(62) 与图 7</a></li>
+    <li>Newton、Vega Coso 的近期预印本研究从初始点重启时，出口概率对重置强度的单调响应；与此处固定强度、改变位置的条件均值排序有别。另核对了非马尔可夫连续时间游走中关于条件均值和波动的近期研究。<a href="https://arxiv.org/pdf/2611.01756">Newton 与 Vega Coso，2026 年 11 月预印本</a> · <a href="https://journals.aps.org/apsos/abstract/10.1103/tk5f-y65r">竞争出口的连续时间研究</a></li>
+  </ul>
+  <p>许可核对：上述 Chen、Pal、Linn（两篇）及 Newton 的 arXiv 条目均链接到 arXiv 非独占分发许可；Sezik 等的期刊版标明 CC BY。APS 近期条目只作结果范围比对。GitHub 定向检索中打开的一项同名重置实现属于机器学习，已排除。交付物只包含本项目撰写的材料与来源链接。<a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/">arXiv 许可</a> · <a href="https://github.com/qodudrud/stochastic-resetting">排除的同名仓库</a></p>
+</section>
+<section id="screen"><h2>Screen · 候选取舍</h2>
+  <p>四项评分均为 1–5，依次为意义、可解性、形式化可行性、文献支持其有别于已知命题的程度。末项只是本次筛查的判断。</p>
+  <div class="scroll"><table>
+  <thead><tr><th>候选与领域</th><th>已知范围与检验问题</th><th>评分</th><th>状态、把握与限制</th></tr></thead>
+  <tbody>
+  <tr><td>一般条件均值公式<br>离散概率</td><td>任意有限路径上，能否由起点、重置点精确求条件均值？Chen 等的一般链公式已经覆盖。</td><td>3/5/4/1</td><td>筛除。重合证据强。</td></tr>
+  <tr><td>固定强度的位置排序<br>离散概率</td><td>五顶点路径的三个位置能否在整个开区间上严格排序？一般公式容许计算，已有摘录未直接给出这个差式。</td><td>3/5/5/2</td><td>已交付。证明与 Lean 均可核验；文献优先权未确定。</td></tr>
+  <tr><td>各阶矩的位置阈值<br>离散概率</td><td>独立起点产生的直接成功项，何时超过重置后的长等待项？一般更新公式及重启时间矩已知，目标是给出二者竞争的指数和系数。</td><td>4/4/3/3</td><td>已交付纸笔证明。一般渐近论证仍在 Lean 范围之外。</td></tr>
+  </tbody></table></div>
+  <p>保留的问题均有可反驳的精确命题。核对到的文献没有直接确认或排除两个位置差式及整张矩阶阈值表的发表先例。没有将它们列为学界公认的未解问题。</p>
+</section>
+<section id="frame"><h2>Frame · 参数、反例和停止条件</h2>
+  <p>固定两个吸收端 0、N 和内部起点 i，把 r 当作独立位置。每一离散步只做一次选择，重置占一步。以先吸收于 N 为成功。有限强度问题覆盖 0 &lt; a &lt; 1/2；频繁重置问题固定 N、i、r 和整数阶数 k，再令单向移动概率 a 从右趋零。</p>
+  <p>反例检查覆盖起点等于重置点、两端离重置点等距，以及首项同阶的两条临界线。位置排序可被一个反号差值推翻；渐近式可被一个错误的指数或系数推翻。停止条件为得到可逐步审查的证明、实际编译验证所选定理，并用独立转移矩阵算法检查预测。</p>
+</section>
+<section id="solve"><h2>Solve · 推导与修正</h2>
+  <p>“越靠近成功端越快”的直接比较被全参数反例否定。成功者的组成随 r 改变；直接比较未加条件的吸收时间，会遗漏归一化分母。对五顶点路径分别解成功概率和带成功指示的时间，再作商，得到两个严格正差。</p>
+  <p>一般情形，若把首次尝试与之后的尝试视为同分布，就会丢掉起点 i 的最短直接路径。显式保留首次尝试后，首项分为两部分。对更新分母的倒数求 k 次导数产生 k! 及第 k+1 次幂的吸收概率分母。以两项同阶为界得到临界位置。<a href="报告.md">定理、临界表及证明</a></p>
+</section>
+<section id="verify"><h2>Verify · 两套独立检查</h2>
+  <p>本机现成的 lean.exe 为 Lean 4.36.0，提交 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9；Mathlib HEAD 的精确标签为 v4.36.0，提交 fc4f59e577feb1a4956671bc04ac18aaaf8cd842。脚本使用项目内已编译的 .olean 缓存。初编译发现含实数除法的定义需要 noncomputable，已在源码中标明。</p>
+  <p>Lean 验证的入口依次为 <code>balance_unique</code>、<code>formulas_solve</code>、<code>mean_from_balance</code>、<code>gaps</code>、<code>reset_site_order</code>、<code>critical_example</code> 和 <code>critical_limits</code>，命名空间均为 <code>ResetPath</code>。涵盖定理 1 的方程、排序和临界例的两个单侧极限。正式编译命令、逐一定理的公理输出和退出码保存在原始日志。<a href="ResetPath.lean">Lean 源码</a> · <a href="verify-lean.ps1">编译脚本</a> · <a href="lean.log">编译日志</a></p>
+  <p>最终编译退出码为 0。七次 <code>#print axioms</code> 均只列出 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。</p>
+  <p>独立程序用 Python 标准库 Fraction 从实际转移矩阵 Q 构造并求解联合普通矩。若 b 是一步右吸收概率向量，则 (I−Q)J₀=b，(I−Q)Jₖ=b+Q∑<sub>0≤j&lt;k</sub> C(k,j)Jⱼ。这里 J 是全部内部起点组成的向量，第二个方程来自展开 (1+T′)<sup>k</sup>。令 n=N−1，D=det(I−Q)。伴随矩阵各项次数至多 n−1，归纳知 D<sup>k+1</sup>Jₖ 的各分量为次数至多 (k+1)n 的多项式。在足够多个不同有理点插值后，取首个非零系数，再除回 D 的首项。由此能得到所检验尺寸的精确指数和系数，无需用小数拟合极限。</p>
+  <p>N 从 2 到 9，所有内部 i、r，k 从 0 到 3，共 816 个联合矩首项通过；另列出三个固定重置率例子的精确均值。一般尺寸与任意阶数的结论依赖报告中的证明。<a href="check_exact.py">Fraction 源码</a> · <a href="exact.log">精确检验日志</a></p>
+</section>
+<section id="deliver"><h2>Deliver · 本地交付与复跑</h2>
+  <p>用户选择独立本地目录。报告和本记录链接全部源代码及运行证据。以下命令从 Science 项目根目录运行，第二条使用当前主机已有的 Python；其他机器可用自己的 Python 3.10+ 执行同一脚本。</p>
+  <pre>pwsh -NoProfile -File ./verify-lean.ps1
+python -B -u ./check_exact.py</pre>
+  <p><a href="报告.md">打开中文报告</a> · <a href="lean.log">核对 Lean 运行</a> · <a href="exact.log">核对独立检验</a></p>
+</section>
+</html>
